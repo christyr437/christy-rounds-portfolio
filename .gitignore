@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment variables — only .env.example is tracked
+.env
+.env.*
+!.env.example
+
+# Local-only data (never in this PUBLIC repo)
+*.local.json
+
+# Build outputs
+dist/
+build/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

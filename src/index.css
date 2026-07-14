@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ground: #faf7f2;
+  --color-ink: #2d2d2d;
+  --color-soft: #6b6459;
+  --color-accent: #4a7c59;
+  --color-accent-deep: #3c6449;
+  --color-card: #ffffff;
+  --color-line: #e8e2da;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Semantic type scale — fix small text by raising these, never per-component */
+  --text-body: 1.125rem; /* 18px */
+  --text-body--line-height: 1.7;
+  --text-secondary: 1.0625rem; /* 17px */
+  --text-secondary--line-height: 1.6;
+  --text-small: 1rem; /* 16px */
+  --text-small--line-height: 1.55;
+  --text-caption: 0.9375rem; /* 15px — readable floor */
+  --text-caption--line-height: 1.5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff;
+  }
+}
