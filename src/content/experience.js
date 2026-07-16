@@ -27,7 +27,7 @@ export const experience = [
   {
     company: 'LeaseLabs',
     role: 'Director, Strategy & Project Management',
-    period: 'Feb 2013 – Mar 2016 · promoted from Senior Account Strategist',
+    period: 'Feb 2013 – Mar 2016 · promoted twice: Senior Account Strategist → Manager → Director',
     summary:
       'Ran a three-team client-services department (23 people, 11 direct reports): strategic planning, account strategy, and digital marketing delivery from web development to branding.',
     bullets: [],
@@ -110,10 +110,18 @@ export const fullHistory = [
     roles: [
       {
         role: 'Director, Strategy & Project Management',
-        period: 'Apr 2015 – Mar 2016',
+        period: 'Sep 2015 – Mar 2016',
         bullets: [
           'Operations management for a three-team client-services department; 11 direct reports, 23 total employees',
           'Strategic planning and goal-setting for account strategy and customer support against business goals',
+        ],
+      },
+      {
+        role: 'Manager, Account Strategy & Project Management',
+        period: 'Apr 2015 – Sep 2015',
+        bullets: [
+          'Directly managed the Account Strategist / Project Manager, Account Specialist, and Account Coordinator team',
+          'Strategic oversight of all team accounts and digital marketing projects, from web development to branding',
         ],
       },
       {
