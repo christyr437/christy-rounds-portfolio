@@ -1,15 +1,18 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Deep Teal palette — chosen 2026-07-15 from Christy's inspiration set */
   --color-ground: #ffffff;
-  --color-ink: #242826;
-  --color-soft: #5c6662;
-  --color-accent: #2e7d6b;
-  --color-accent-deep: #256355;
+  --color-ink: #1e3238;
+  --color-soft: #4f6a74;
+  --color-accent: #2b6777;
+  --color-accent-deep: #235567;
   --color-card: #ffffff;
-  --color-line: #e3e7e5;
+  --color-line: #d6e1ea;
+  --color-band: #f2f2f2;
+  --color-chip: #e4f1ec;
 
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
   /* Semantic type scale — fix small text by raising these, never per-component */

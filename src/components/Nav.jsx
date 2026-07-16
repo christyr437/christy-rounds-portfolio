@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
 
 const links = [
-  { to: '/#work', label: 'Work' },
-  { to: '/#experience', label: 'Experience' },
+  { to: '/#about', label: 'About' },
   { to: '/#writing', label: 'Writing' },
+  { to: '/#experience', label: 'Experience' },
+  { to: '/#work', label: 'Work' },
   { to: '/resume', label: 'Resume' },
 ]
 

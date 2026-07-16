@@ -48,11 +48,17 @@ npm run dev   # http://localhost:5173
 No `.env.local` needed.
 
 ## Design system — personal editorial identity
-- Fonts: Fraunces (display) / Inter (body), Google Fonts
-- Palette (decided with Christy 2026-07-15 — **white ground, never beige/cream**: reads
-  "Claude branded" to her): ground `#FFFFFF`, ink `#242826`, soft `#5C6662`, accent
-  `#2E7D6B` (teal-green, act/links only), accent-deep `#256355`, card `#FFFFFF`,
-  line `#E3E7E5`
+- Fonts: Inter only (display + body) — Christy chose all-sans; `--font-display` stays a
+  separate token so a heading-font swap is one line
+- Palette "Deep Teal" (decided with Christy 2026-07-15 from her inspiration set —
+  **white ground, never beige/cream**: reads "Claude branded" to her): ground `#FFFFFF`,
+  ink `#1E3238`, soft `#4F6A74`, accent `#2B6777` (CTAs/links — passes AA both as fill
+  and text, 6.4:1), accent-deep `#235567`, line `#D6E1EA`, band `#F2F2F2` (tinted
+  sections), chip `#E4F1EC` (seafoam tints)
+- Home layout (Christy's spec): full-width bands — hero (headline + profile photo, no
+  name card) → thin Writing strip (Medium = personal thought leadership, not job output)
+  → Experience timeline + "In practice" photo case studies → AI builder work (Roam
+  feature + horizontal project scroller) → contact strip
 - Semantic type tokens only (mechanism borrowed from roam-v2): `text-body 18 / text-secondary 17 /
   text-small 16 / text-caption 15` — fix small text by raising tokens, never per-component
 - Font sizes: bump 1-2px above Tailwind defaults (portfolio rule)
