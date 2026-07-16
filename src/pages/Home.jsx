@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { hero } from '../content/hero.js'
-import { experience, education } from '../content/experience.js'
+import { experience, moreExperience, education } from '../content/experience.js'
 import { practice } from '../content/practice.js'
 import { projects } from '../content/projects.js'
 import { roam } from '../content/roam.js'
@@ -18,6 +19,8 @@ function SectionHeading({ children }) {
 }
 
 export default function Home() {
+  const [showAllRoles, setShowAllRoles] = useState(false)
+  const timeline = showAllRoles ? [...experience, ...moreExperience] : experience
   return (
     <>
       <Nav />
@@ -106,7 +109,7 @@ export default function Home() {
             <div className="lg:w-3/5">
               <SectionHeading>Experience</SectionHeading>
               <ol className="mt-6 space-y-8 border-l border-line pl-6">
-                {experience.map(({ company, role, period, summary, bullets }) => (
+                {timeline.map(({ company, role, period, summary, bullets }) => (
                   <li key={company} className="relative">
                     <span
                       aria-hidden="true"
@@ -130,6 +133,12 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+              <button
+                onClick={() => setShowAllRoles(!showAllRoles)}
+                className="mt-6 text-caption font-medium text-accent-deep underline decoration-line underline-offset-2 hover:decoration-accent"
+              >
+                {showAllRoles ? 'View fewer roles ↑' : 'View earlier roles ↓'}
+              </button>
               <div className="mt-8">
                 {education.map(({ school, detail, period }) => (
                   <p key={school} className="text-small text-soft">

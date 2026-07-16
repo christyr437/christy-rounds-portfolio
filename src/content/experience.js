@@ -2,7 +2,20 @@
 // Site shows the condensed view; fullHistory feeds the /resume route.
 // Copy is still DRAFT — to be tightened in her voice during the co-writing pass.
 
+// Shown by default on the home page (the parallel side-project role + the last decade).
 export const experience = [
+  {
+    company: 'Independent · side project',
+    role: 'AI Transformation Lead',
+    period: '2025 – Present · alongside ServiceNow role',
+    summary:
+      '[DRAFT — your framing to confirm] A hands-on practice in becoming AI-native: building and shipping real software, writing about the journey, and bringing the lessons back to enterprise teams.',
+    bullets: [
+      'Designed, built, and shipped a portfolio of AI-powered web apps — React, Supabase, and Claude-powered features behind server-side edge functions',
+      'Published essays on AI-first mindset and AI-native team building (Medium)',
+      'Built personal automation systems and workflows spanning research, planning, and competitive intelligence',
+    ],
+  },
   {
     company: 'ServiceNow',
     role: 'Director, UX Research',
@@ -24,6 +37,10 @@ export const experience = [
       'Led cross-functional teams on strategic website UX projects for SaaS clients — friction-finding, UX strategy, and ongoing marketing partnership with client stakeholders.',
     bullets: [],
   },
+]
+
+// Behind the "View more" toggle on the home page.
+export const moreExperience = [
   {
     company: 'LeaseLabs',
     role: 'Director, Strategy & Project Management',
