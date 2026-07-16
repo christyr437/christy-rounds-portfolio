@@ -4,9 +4,9 @@ export const hero = {
   name: 'Christy Rounds',
   title: 'Product builder, strategist & UX research leader',
   location: 'San Diego, California',
-  // Placeholder positioning line — to be rewritten together
+  // DRAFT built from her LinkedIn headline — to be tightened together
   tagline:
-    'I lead teams through transformation — and I build with AI myself. This is my story, my experience, and the working software behind it.',
+    'I build AI-ready UX teams and drive user-centered product strategy at ServiceNow — and I build with AI myself. This is my story, my experience, and the working software behind it.',
   links: {
     linkedin: 'https://www.linkedin.com/in/christy-rounds/',
     medium: 'https://medium.com/@christyrounds',
