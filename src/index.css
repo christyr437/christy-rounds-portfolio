@@ -10,7 +10,11 @@
   --color-card: #ffffff;
   --color-line: #d6e1ea;
   --color-band: #f2f2f2;
+  --color-band-blue: #c8d8e4;
   --color-chip: #e4f1ec;
+  --color-seafoam: #52ab98;
+  --color-seafoam-light: #7cc7b4;
+  --color-mist: #b8cdd3;
 
   --font-display: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;

@@ -22,48 +22,51 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        {/* Hero: headline + photo */}
+        {/* Hero: deep-teal band, white text, photo */}
         <section
           id="about"
-          className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-8 pt-12 pb-16 lg:flex-row lg:items-center"
+          className="scroll-mt-20"
+          style={{ background: 'linear-gradient(135deg, #1e3238 0%, #2b6777 100%)' }}
         >
-          <div className="lg:w-3/5">
-            <p className="text-caption font-semibold tracking-widest text-accent-deep uppercase">
-              {hero.location}
-            </p>
-            <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight text-balance">
-              {hero.title}
-            </h1>
-            <p className="mt-5 max-w-xl text-body text-soft">{hero.tagline}</p>
-            <div className="mt-6 flex gap-4">
-              <a
-                href={hero.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-accent px-5 py-2 text-caption font-medium text-white transition-colors hover:bg-accent-deep"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={hero.links.medium}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-line bg-card px-5 py-2 text-caption font-medium transition-colors hover:border-accent"
-              >
-                Medium
-              </a>
+          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-8 py-16 lg:flex-row lg:items-center">
+            <div className="lg:w-3/5">
+              <p className="text-caption font-semibold tracking-widest text-seafoam-light uppercase">
+                {hero.location}
+              </p>
+              <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight text-balance text-white">
+                {hero.title}
+              </h1>
+              <p className="mt-5 max-w-xl text-body text-mist">{hero.tagline}</p>
+              <div className="mt-7 flex gap-4">
+                <a
+                  href={hero.links.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-white px-5 py-2 text-caption font-semibold text-ink transition-colors hover:bg-chip"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={hero.links.medium}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-mist/50 px-5 py-2 text-caption font-medium text-white transition-colors hover:border-seafoam-light hover:text-seafoam-light"
+                >
+                  Medium
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="lg:w-2/5">
-            {/* Placeholder until Christy provides a headshot (Phase 2) */}
-            <div className="mx-auto flex aspect-[4/5] max-w-sm items-center justify-center rounded-3xl bg-chip text-small font-medium text-soft">
-              Profile photo
+            <div className="lg:w-2/5">
+              {/* Placeholder until Christy provides a headshot (Phase 2) */}
+              <div className="mx-auto flex aspect-[4/5] max-w-sm items-center justify-center rounded-3xl bg-white/10 text-small font-medium text-mist ring-1 ring-white/20">
+                Profile photo
+              </div>
             </div>
           </div>
         </section>
 
         {/* Writing strip — personal thought leadership, surfaced right after the intro */}
-        <section id="writing" className="scroll-mt-20 border-y border-line bg-band">
+        <section id="writing" className="scroll-mt-20 bg-band-blue/45">
           <div className="mx-auto max-w-6xl px-8 py-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
               <p className="shrink-0 text-caption font-semibold tracking-widest text-accent-deep uppercase lg:w-32">
@@ -140,7 +143,7 @@ export default function Home() {
                     key={title}
                     className="overflow-hidden rounded-2xl border border-line bg-card"
                   >
-                    <div className="flex h-32 items-center justify-center bg-chip text-caption text-soft">
+                    <div className="flex h-32 items-center justify-center bg-band-blue/60 text-caption text-soft">
                       {photoPlaceholder}
                     </div>
                     <div className="p-5">
@@ -155,7 +158,7 @@ export default function Home() {
         </section>
 
         {/* AI builder work: Roam feature + horizontal project scroller */}
-        <section id="work" className="scroll-mt-20 border-t border-line bg-band">
+        <section id="work" className="scroll-mt-20 bg-chip/70">
           <div className="mx-auto max-w-6xl px-8 py-14">
             <SectionHeading>AI builder work</SectionHeading>
             <div className="mt-6 flex flex-col gap-6 rounded-2xl border border-line bg-card p-6 lg:flex-row">
