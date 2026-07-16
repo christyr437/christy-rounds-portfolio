@@ -15,9 +15,10 @@ export default function Nav() {
       <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-4">
         <Link
           to="/"
-          className="font-display text-secondary font-semibold tracking-tight whitespace-nowrap"
+          aria-label="Home"
+          className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-caption font-semibold text-white"
         >
-          Christy Rounds
+          CR
         </Link>
         <div className="flex items-center gap-4 sm:gap-5">
           {links.map(({ to, label }) => {

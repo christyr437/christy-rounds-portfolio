@@ -33,9 +33,12 @@ export default function Home() {
               <p className="text-caption font-semibold tracking-widest text-seafoam-light uppercase">
                 {hero.location}
               </p>
-              <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight text-balance text-white">
-                {hero.title}
+              <h1 className="mt-3 font-display text-6xl font-semibold tracking-tight text-white">
+                {hero.name}
               </h1>
+              <p className="mt-3 font-display text-2xl font-medium text-seafoam-light">
+                {hero.title}
+              </p>
               <p className="mt-5 max-w-xl text-body text-mist">{hero.tagline}</p>
               <div className="mt-7 flex gap-4">
                 <a
