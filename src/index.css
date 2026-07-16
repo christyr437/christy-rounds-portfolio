@@ -1,13 +1,13 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ground: #faf7f2;
-  --color-ink: #2d2d2d;
-  --color-soft: #6b6459;
-  --color-accent: #4a7c59;
-  --color-accent-deep: #3c6449;
+  --color-ground: #ffffff;
+  --color-ink: #242826;
+  --color-soft: #5c6662;
+  --color-accent: #2e7d6b;
+  --color-accent-deep: #256355;
   --color-card: #ffffff;
-  --color-line: #e8e2da;
+  --color-line: #e3e7e5;
 
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;

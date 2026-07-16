@@ -49,8 +49,10 @@ No `.env.local` needed.
 
 ## Design system — personal editorial identity
 - Fonts: Fraunces (display) / Inter (body), Google Fonts
-- Palette: ground `#FAF7F2` (warm cream), ink `#2D2D2D`, accent `#4A7C59` (muted green,
-  act/links only), card `#FFFFFF`, line `#E8E2DA`
+- Palette (decided with Christy 2026-07-15 — **white ground, never beige/cream**: reads
+  "Claude branded" to her): ground `#FFFFFF`, ink `#242826`, soft `#5C6662`, accent
+  `#2E7D6B` (teal-green, act/links only), accent-deep `#256355`, card `#FFFFFF`,
+  line `#E3E7E5`
 - Semantic type tokens only (mechanism borrowed from roam-v2): `text-body 18 / text-secondary 17 /
   text-small 16 / text-caption 15` — fix small text by raising tokens, never per-component
 - Font sizes: bump 1-2px above Tailwind defaults (portfolio rule)
