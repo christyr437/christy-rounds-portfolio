@@ -5,6 +5,7 @@ import Footer from '../components/Footer.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { hero } from '../content/hero.js'
 import { experience, moreExperience, education } from '../content/experience.js'
+import { journey } from '../content/journey.js'
 import { practice } from '../content/practice.js'
 import { projects } from '../content/projects.js'
 import { roam } from '../content/roam.js'
@@ -63,10 +64,14 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:w-2/5">
-              {/* Placeholder until Christy provides a headshot (Phase 2) */}
-              <div className="mx-auto flex aspect-[4/5] max-w-sm items-center justify-center rounded-3xl bg-white/10 text-small font-medium text-mist ring-1 ring-white/20">
-                Profile photo
-              </div>
+              {/* LinkedIn photo is 200px — displayed small to stay crisp. TODO: swap in a higher-res headshot to go bigger. */}
+              <img
+                src="/images/christy.jpg"
+                alt="Christy Rounds"
+                width="240"
+                height="240"
+                className="mx-auto w-60 rounded-3xl ring-2 ring-white/25"
+              />
             </div>
           </div>
         </section>
@@ -100,6 +105,21 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* My journey — narrative POV (content pending the interview session) */}
+        <section id="journey" className="mx-auto max-w-6xl scroll-mt-20 px-8 pt-14">
+          <SectionHeading>{journey.kicker}</SectionHeading>
+          <h2 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight">
+            {journey.heading}
+          </h2>
+          <div className="mt-5 max-w-2xl space-y-4">
+            {journey.paragraphs.map((p, i) => (
+              <p key={i} className="text-body text-soft">
+                {p}
+              </p>
+            ))}
           </div>
         </section>
 

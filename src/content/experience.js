@@ -5,15 +5,15 @@
 // Shown by default on the home page (the parallel side-project role + the last decade).
 export const experience = [
   {
-    company: 'Independent · side project',
+    company: 'ServiceNow',
     role: 'AI Transformation Lead',
-    period: '2025 – Present · alongside ServiceNow role',
+    period: '2025 – Present · parallel to Director, UX Research',
     summary:
-      '[DRAFT — your framing to confirm] A hands-on practice in becoming AI-native: building and shipping real software, writing about the journey, and bringing the lessons back to enterprise teams.',
+      '[DRAFT — details from the "my journey" interview] Leading AI-native transformation as a parallel remit: enabling teams to work AI-first and turning hands-on building experience into enterprise practice.',
     bullets: [
-      'Designed, built, and shipped a portfolio of AI-powered web apps — React, Supabase, and Claude-powered features behind server-side edge functions',
+      '[DRAFT] Team enablement programs and AI-acceleration alignment across product teams',
+      '[DRAFT] Hands-on AI builder practice — shipped web apps, automation systems — feeding directly into enterprise enablement',
       'Published essays on AI-first mindset and AI-native team building (Medium)',
-      'Built personal automation systems and workflows spanning research, planning, and competitive intelligence',
     ],
   },
   {
