@@ -15,10 +15,24 @@ showcase of her AI-builder work. Roam is the flagship case study; the other apps
 project cards.
 
 ## Use cases & non-goals
-**Core use cases:**
-- A recruiter gets the whole story in one scroll of `/`
-- Deep-dive Roam case study at `/work/roam`
-- Print-ready resume at `/resume` (→ PDF via browser print)
+
+**User:** a recruiter or hiring manager for a senior AI/product role.
+**Success criterion:** they understand Christy's story and see credible AI-builder evidence without leaving the site.
+
+Status words are fixed — `planned`, `building`, `shipped`, `dropped` — because
+`scripts/scope_audit.py` parses them. Update a row in the same session the work ships.
+
+<!-- use-cases:start -->
+| # | Use case | Status | Notes |
+|---|---|---|---|
+| UC1 | A recruiter gets the whole story in one scroll of `/` | building | Rebuilt 2026-07-26 on the "Structural" system in the guide's order: hero → 01 Writing → 02 Journey → 03 Experience → 04 Proof → 05 Builds → 06 Contact. **Copy is still placeholder** — the journey interview and voice pass are the remaining work. `practice.js` ("In practice") and `hero.highlights` are now unrendered: the guide's page order has no slot for them, pending Christy's call |
+| UC2 | Deep-dive Roam case study at `/work/roam` | building | Restyled 2026-07-26 to the numbered-section system; case study still needs co-writing + genericized screenshots |
+| UC3 | Print-ready resume at `/resume` (→ PDF via browser print) | building | Renders the full `fullHistory` chronology with a "Print / Save as PDF" button and `@media print` rules. **The printed PDF has not been eyeballed** — needs one manual check |
+| UC4 | Be live on the public internet | planned | Public GitHub repo created; needs linking to a Vercel project |
+<!-- use-cases:end -->
+
+**Sequencing:** copy before deploy — an empty-sounding site is worse than no site. UC1's
+journey interview should happen in a fresh chat.
 
 **Non-goals (do not build without updating this section first):**
 - No backend, no auth, no Supabase, no analytics, no contact form (LinkedIn/Medium links only)
@@ -47,27 +61,43 @@ npm run dev   # http://localhost:5173
 ```
 No `.env.local` needed.
 
-## Design system — personal editorial identity
-- Fonts: Inter only (display + body) — Christy chose all-sans; `--font-display` stays a
-  separate token so a heading-font swap is one line
-- Palette "Deep Teal" (decided with Christy 2026-07-15 from her inspiration set —
-  **white ground, never beige/cream**: reads "Claude branded" to her): ground `#FFFFFF`,
-  ink `#1E3238`, soft `#4F6A74`, accent `#2B6777` (CTAs/links — passes AA both as fill
-  and text, 6.4:1), accent-deep `#235567`, line `#D6E1EA`, band `#F2F2F2` (tinted
-  sections), chip `#E4F1EC` (seafoam tints)
-- Home layout (Christy's spec): full-width bands — hero (headline + profile photo, no
-  name card) → thin Writing strip (Medium = personal thought leadership, not job output)
-  → Experience timeline + "In practice" photo case studies → AI builder work (Roam
-  feature + horizontal project scroller) → contact strip
-- Semantic type tokens only (mechanism borrowed from roam-v2): `text-body 18 / text-secondary 17 /
-  text-small 16 / text-caption 15` — fix small text by raising tokens, never per-component
-- Font sizes: bump 1-2px above Tailwind defaults (portfolio rule)
+## Design system — "Structural"
+
+**`STYLE-GUIDE.md` in this repo root is the single source of truth.** Read it before any
+visual change. What follows is orientation only; where the two disagree, the style guide wins.
+
+- Adopted 2026-07-26, replacing the earlier "editorial bands" system (deep-teal gradient hero,
+  rounded cards, horizontal project scroller — all removed).
+- The four principles: **lines not boxes** (hairlines and shared cell edges — no shadows, no
+  floating cards, no corner radius anywhere); **mono means metadata** (IBM Plex Mono for
+  labels, dates, tags, status, buttons — Inter carries every sentence); **one accent**
+  (seafoam `#52ab98` only on section numbers, list markers, live badges, and the Resume nav
+  cell); **numbered sections** (every section owns a 3-column left rail — number, label,
+  optional context line).
+- Ground stays white — never beige or cream (Christy's standing rule; cream reads
+  "Claude branded" to her).
+- Grid: 1240px page, `repeat(12, 1fr)`; rail spans 3, content spans 9; hero copy 8 / portrait 4.
+- Page order is fixed by the guide: **Hero → Writing → Journey → Experience → Proof → Builds
+  → Contact.** Writing leads because thought leadership is the primary signal.
+- Tokens live in `src/index.css` as Tailwind v4 `@theme`. Two renames from the guide's CSS
+  var names, to avoid Tailwind collisions: guide `--body` → `--color-lede` (collided with the
+  `text-body` size token), guide `--hover` → `--color-rowhover` (collided with the `hover:`
+  variant).
+- Two knowing deviations, both flagged to Christy: the guide's 10px Status conflicts with its
+  own 11px mono floor — the floor wins; and the guide is silent on mobile, so the 86px hero
+  steps down by breakpoint in `src/index.css`.
+- Shared primitives live in `src/components/ui.jsx` (`Frame`, `Section`, `Label`, `Meta`,
+  `Tag`, `Status`, `ButtonPair`). Compose these — never hand-roll a border or a cell padding
+  that a primitive already provides.
 
 ## Key files
+- `STYLE-GUIDE.md` — the design system. Source of truth for anything visual.
 - `src/App.jsx` — routes: `/`, `/work/roam`, `/resume`, catch-all → `/`
-- `src/content/` — all copy (hero, experience, projects, roam, writing, resume)
+- `src/index.css` — design tokens (Tailwind v4 `@theme`) + motion + print rules
+- `src/content/` — all copy (hero, experience, journey, practice, proof, projects, roam,
+  writing, resume)
 - `src/pages/` — Home, RoamCaseStudy, Resume
-- `src/components/` — Nav, Footer, Section, ProjectCard
+- `src/components/` — `ui.jsx` (shared structural primitives), Nav, Footer
 
 ## Deployment
 - Platform: Vercel (`vercel.json` SPA rewrite)

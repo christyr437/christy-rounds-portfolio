@@ -1,41 +1,58 @@
 import { Link, useLocation } from 'react-router-dom'
 
+// Order mirrors the page order set by STYLE-GUIDE.md:
+// Writing → Journey → Experience → Proof → Builds.
 const links = [
-  { to: '/#about', label: 'About' },
   { to: '/#writing', label: 'Writing' },
   { to: '/#journey', label: 'Journey' },
   { to: '/#experience', label: 'Experience' },
-  { to: '/#work', label: 'Work' },
+  { to: '/#proof', label: 'Proof' },
+  { to: '/#builds', label: 'Builds' },
   { to: '/resume', label: 'Resume' },
 ]
 
+/* Nav cells fill on hover, so the browser default ring is unreliable — each
+   cell restates it. The ring is drawn inside the cell (`-outline-offset-2`)
+   because the cells sit flush against each other and the page frame. Ink on
+   the seafoam Resume cell; accent everywhere else on white. */
+const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2'
+const FOCUS_ACCENT = `${FOCUS} focus-visible:outline-accent`
+const FOCUS_INK = `${FOCUS} focus-visible:outline-ink`
+
 export default function Nav() {
   const { pathname } = useLocation()
+
   return (
-    <header className="no-print sticky top-0 z-10 border-b border-line bg-ground/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-4">
+    <header className="no-print sticky top-0 z-10 border-b-2 border-b-ink bg-ground">
+      <nav className="mx-auto flex w-full max-w-page flex-wrap items-stretch justify-between border-line lg:border-x">
         <Link
           to="/"
-          aria-label="Home"
-          className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-caption font-semibold text-white"
+          className={`self-center px-6 py-[18px] font-mono text-[13px] font-medium tracking-[0.16em] uppercase text-ink transition-colors duration-150 hover:text-accent ${FOCUS_ACCENT}`}
         >
-          CR
+          C.Rounds
         </Link>
-        <div className="flex items-center gap-4 sm:gap-5">
-          {links.map(({ to, label }) => {
+        <ul className="flex flex-wrap items-stretch">
+          {links.map(({ to, label }, i) => {
             const [path, hash] = to.split('#')
-            const href = hash && pathname === '/' ? `#${hash}` : to
+            const isResume = i === links.length - 1
+            const target =
+              hash && pathname === '/' ? { hash: `#${hash}` } : { pathname: path || '/', hash }
             return (
-              <Link
-                key={to}
-                to={href.startsWith('#') ? { hash } : { pathname: path || '/', hash }}
-                className="text-caption font-medium text-soft transition-colors hover:text-accent-deep"
-              >
-                {label}
-              </Link>
+              <li key={to} className="flex border-l border-line">
+                <Link
+                  to={target}
+                  className={`px-5 py-[18px] font-mono text-tag uppercase transition-colors duration-150 ${
+                    isResume
+                      ? `bg-seafoam text-[#12252a] hover:bg-ink hover:text-white ${FOCUS_INK}`
+                      : `text-soft hover:bg-ink hover:text-white ${FOCUS_ACCENT}`
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </nav>
     </header>
   )

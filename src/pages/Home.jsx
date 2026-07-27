@@ -1,235 +1,252 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
-import ProjectCard from '../components/ProjectCard.jsx'
+import {
+  ButtonPair,
+  Frame,
+  Label,
+  Meta,
+  PrimaryButton,
+  SecondaryButton,
+  Section,
+  Status,
+  Tag,
+} from '../components/ui.jsx'
 import { hero } from '../content/hero.js'
 import { experience, moreExperience, education } from '../content/experience.js'
 import { journey } from '../content/journey.js'
-import { practice } from '../content/practice.js'
 import { projects } from '../content/projects.js'
+import { proof } from '../content/proof.js'
 import { roam } from '../content/roam.js'
 import { writing } from '../content/writing.js'
 
-function SectionHeading({ children }) {
-  return (
-    <h2 className="text-caption font-semibold tracking-widest text-accent-deep uppercase">
-      {children}
-    </h2>
-  )
-}
+/* Shared focus treatment: rows and cells lose the browser default once they
+   take a hover fill, so every interactive element restates it explicitly. */
+const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2'
+/* Guide: hover transitions are 150ms, background and color only. */
+const HOVER_ROW = `transition-colors duration-150 hover:bg-rowhover ${FOCUS}`
 
 export default function Home() {
   const [showAllRoles, setShowAllRoles] = useState(false)
   const timeline = showAllRoles ? [...experience, ...moreExperience] : experience
+
   return (
     <>
       <Nav />
       <main>
-        {/* Hero: deep-teal band, white text, photo */}
-        <section
-          id="about"
-          className="scroll-mt-20"
-          style={{ background: 'linear-gradient(135deg, #1e3238 0%, #2b6777 100%)' }}
-        >
-          <div className="mx-auto flex max-w-6xl flex-col gap-10 px-8 py-16 lg:flex-row lg:items-center">
-            <div className="lg:w-3/5">
-              <p className="text-caption font-semibold tracking-widest text-seafoam-light uppercase">
-                {hero.location}
-              </p>
-              <h1 className="mt-3 font-display text-6xl font-semibold tracking-tight text-white">
+        <Frame>
+          {/* ---------------------------------------------------------- *
+           * Hero — not a numbered section. Sits between the nav's 2px
+           * ink rule and Writing's hairline. White ground; copy spans 8,
+           * portrait spans 4. Rises once on load (600ms).
+           * ---------------------------------------------------------- */}
+          <section className="rise grid grid-cols-1 lg:grid-cols-12">
+            <div className="px-6 py-14 lg:col-span-8 lg:py-20 lg:pr-12 lg:pl-6">
+              <Meta>{hero.location}</Meta>
+              <h1 className="mt-5 text-hero text-ink">
                 {hero.name}
+                {/* Same 86px hero type; the softer ink separates the role line
+                    from the name without breaking the type scale. */}
+                <span className="mt-2 block text-soft">{hero.title}</span>
               </h1>
-              <p className="mt-3 font-display text-2xl font-medium text-seafoam-light">
-                {hero.title}
+              <p className="mt-7 max-w-[54ch] text-lede text-deep">
+                {hero.tagline}
               </p>
-              <p className="mt-5 max-w-xl text-body text-mist">{hero.tagline}</p>
-              <div className="mt-7 flex gap-4">
-                <a
-                  href={hero.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full bg-white px-5 py-2 text-caption font-semibold text-ink transition-colors hover:bg-chip"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href={hero.links.medium}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-mist/50 px-5 py-2 text-caption font-medium text-white transition-colors hover:border-seafoam-light hover:text-seafoam-light"
-                >
-                  Medium
-                </a>
+              <div className="mt-9">
+                <ButtonPair>
+                  <PrimaryButton href={hero.links.linkedin}>LinkedIn</PrimaryButton>
+                  <SecondaryButton href={hero.links.medium}>Medium</SecondaryButton>
+                </ButtonPair>
               </div>
             </div>
-            <div className="lg:w-2/5">
-              {/* LinkedIn photo is 200px — displayed small to stay crisp. TODO: swap in a higher-res headshot to go bigger. */}
+            {/* Photo well: chip fill, square, no radius, no ring. */}
+            <div className="flex items-center justify-center bg-chip px-6 py-12 lg:col-span-4 lg:border-l lg:border-line">
               <img
                 src="/images/christy.jpg"
                 alt="Christy Rounds"
                 width="240"
                 height="240"
-                className="mx-auto w-60 rounded-3xl ring-2 ring-white/25"
+                className="h-60 w-60 max-w-full object-cover"
               />
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Writing strip — personal thought leadership, surfaced right after the intro */}
-        <section id="writing" className="scroll-mt-20 bg-band-blue/45">
-          <div className="mx-auto max-w-6xl px-8 py-8">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-              <p className="shrink-0 text-caption font-semibold tracking-widest text-accent-deep uppercase lg:w-32">
-                Writing
-              </p>
-              <div className="flex flex-1 flex-col gap-4 sm:flex-row">
-                {writing.map(({ title, outlet, date, url }) => (
+          {/* ---------------------------------------------------------- *
+           * 01 Writing
+           * ---------------------------------------------------------- */}
+          {/* Rail `context` is left empty except on Proof, where the line comes
+              from content. Inventing a line here would be writing new copy. */}
+          <Section id="writing" number="01" label="Writing" flush>
+            <ol>
+              {writing.map(({ title, outlet, date, summary, url }, i) => (
+                <li key={title} className={i > 0 ? 'border-t border-line' : ''}>
                   <a
-                    key={title}
                     href={url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-card px-5 py-4 transition-colors hover:border-accent"
+                    className={`block px-6 py-9 ${HOVER_ROW}`}
                   >
-                    <span>
-                      <span className="block font-display text-small font-medium">{title}</span>
-                      <span className="mt-0.5 block text-caption text-soft">
-                        {outlet} · {date}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-caption font-medium text-accent-deep">
-                      Read →
-                    </span>
+                    <h3 className="text-essay text-ink">{title}</h3>
+                    <p className="mt-3">
+                      <Meta>
+                        {outlet} — {date}
+                      </Meta>
+                    </p>
+                    <p className="mt-3 max-w-[62ch] text-body text-soft">{summary}</p>
                   </a>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          {/* ---------------------------------------------------------- *
+           * 02 Journey — carries the 2px ink rule that the guide places
+           * UNDER the Writing section (one of three major breaks).
+           * ---------------------------------------------------------- */}
+          <Section id="journey" number="02" label={journey.kicker} majorRule>
+            <h2 className="max-w-[22ch] text-h2 text-ink">{journey.heading}</h2>
+            <div className="mt-6 max-w-[68ch] space-y-5">
+              {journey.paragraphs.map((paragraph, i) => (
+                <p key={i} className="text-body text-soft">
+                  {paragraph}
+                </p>
+              ))}
             </div>
-          </div>
-        </section>
+          </Section>
 
-        {/* My journey — narrative POV (content pending the interview session) */}
-        <section id="journey" className="mx-auto max-w-6xl scroll-mt-20 px-8 pt-14">
-          <SectionHeading>{journey.kicker}</SectionHeading>
-          <h2 className="mt-2 max-w-2xl font-display text-3xl font-semibold tracking-tight">
-            {journey.heading}
-          </h2>
-          <div className="mt-5 max-w-2xl space-y-4">
-            {journey.paragraphs.map((p, i) => (
-              <p key={i} className="text-body text-soft">
-                {p}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        {/* Experience + in-practice case studies */}
-        <section id="experience" className="mx-auto max-w-6xl scroll-mt-20 px-8 py-14">
-          <div className="flex flex-col gap-12 lg:flex-row">
-            <div className="lg:w-3/5">
-              <SectionHeading>Experience</SectionHeading>
-              <ol className="mt-6 space-y-8 border-l border-line pl-6">
-                {timeline.map(({ company, role, period, summary, bullets }) => (
-                  <li key={company} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 -left-[1.85rem] h-2.5 w-2.5 rounded-full bg-accent"
-                    />
-                    <h3 className="font-display text-xl font-medium">
-                      {role} · {company}
-                    </h3>
-                    <p className="text-caption text-soft">{period}</p>
-                    <p className="mt-1 max-w-xl text-secondary text-soft">{summary}</p>
-                    <ul className="mt-2 space-y-1">
-                      {bullets.map((bullet, i) => (
-                        <li key={i} className="flex gap-2 text-small text-soft">
-                          <span aria-hidden="true" className="text-accent">
-                            —
+          {/* ---------------------------------------------------------- *
+           * 03 Experience — 36px/24px rows, h3 left, mono meta right.
+           * ---------------------------------------------------------- */}
+          <Section id="experience" number="03" label="Experience" flush>
+            <ol>
+              {timeline.map(({ company, role, period, summary, bullets }, i) => (
+                <li
+                  key={`${company}-${role}`}
+                  className={`px-6 py-9 ${i > 0 ? 'border-t border-line' : ''} transition-colors duration-150 hover:bg-rowhover`}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h3 className="text-h3 text-ink">{role}</h3>
+                    <Meta>
+                      {company} / {period}
+                    </Meta>
+                  </div>
+                  <p className="mt-3 max-w-[68ch] text-body text-soft">{summary}</p>
+                  {bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                      {bullets.map((bullet, j) => (
+                        <li key={j} className="flex gap-3 text-bullet text-quiet">
+                          <span aria-hidden="true" className="shrink-0 text-seafoam">
+                            →
                           </span>
-                          {bullet}
+                          <span className="max-w-[68ch]">{bullet}</span>
                         </li>
                       ))}
                     </ul>
+                  )}
+                </li>
+              ))}
+            </ol>
+
+            {/* Toggle as a full-width mono row cell. */}
+            <button
+              type="button"
+              onClick={() => setShowAllRoles((open) => !open)}
+              aria-expanded={showAllRoles}
+              className={`block w-full border-t border-line px-6 py-5 text-left font-mono text-tag uppercase text-accent ${HOVER_ROW}`}
+            >
+              {showAllRoles ? 'View fewer roles ↑' : 'View earlier roles ↓'}
+            </button>
+
+            {/* Education — a final quiet row. */}
+            <div className="border-t border-line px-6 py-6">
+              <Label className="block text-muted">Education</Label>
+              {education.map(({ school, detail, period }) => (
+                <p key={school} className="mt-3 text-bullet text-soft">
+                  {school} — {detail}{' '}
+                  <Meta>{period}</Meta>
+                </p>
+              ))}
+            </div>
+          </Section>
+
+          {/* ---------------------------------------------------------- *
+           * 04 Proof — shared cell borders, no gaps.
+           * ---------------------------------------------------------- */}
+          <Section id="proof" number="04" label={proof.kicker} context={proof.context} flush>
+            {/* The 1px overhang is clipped so outer cells sit flush with the
+                rail and the page frame — shared edges, never doubled. */}
+            <div className="overflow-hidden">
+              <ol className="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+                {proof.metrics.map(({ value, label, note }) => (
+                  <li
+                    key={label}
+                    className="border-r border-b border-line px-6 py-9 transition-colors duration-150 hover:bg-rowhover"
+                  >
+                    <div className="text-metric text-ink">{value}</div>
+                    <Label className="mt-4 block text-soft">{label}</Label>
+                    <p className="mt-3 text-bullet text-muted">{note}</p>
                   </li>
                 ))}
               </ol>
-              <button
-                onClick={() => setShowAllRoles(!showAllRoles)}
-                className="mt-6 text-caption font-medium text-accent-deep underline decoration-line underline-offset-2 hover:decoration-accent"
-              >
-                {showAllRoles ? 'View fewer roles ↑' : 'View earlier roles ↓'}
-              </button>
+            </div>
+          </Section>
+
+          {/* ---------------------------------------------------------- *
+           * 05 Builds — Roam feature cell, then build rows.
+           * ---------------------------------------------------------- */}
+          <Section id="builds" number="05" label="Builds" flush>
+            <div className="bg-chip px-6 py-10">
+              <Label className="block text-accent">{roam.kicker}</Label>
+              <h3 className="mt-4 text-h2 text-ink">{roam.name}</h3>
+              <p className="mt-4 max-w-[58ch] text-lede text-deep">
+                {roam.tagline}
+              </p>
               <div className="mt-8">
-                {education.map(({ school, detail, period }) => (
-                  <p key={school} className="text-small text-soft">
-                    {school} · {detail} · {period}
-                  </p>
-                ))}
+                <ButtonPair>
+                  <PrimaryButton to="/work/roam">Read the case study</PrimaryButton>
+                  <SecondaryButton href={roam.liveUrl}>Visit Roam</SecondaryButton>
+                </ButtonPair>
               </div>
             </div>
-            <div className="lg:w-2/5">
-              <SectionHeading>In practice</SectionHeading>
-              <div className="mt-6 space-y-5">
-                {practice.map(({ photoPlaceholder, title, text }) => (
-                  <div
-                    key={title}
-                    className="overflow-hidden rounded-2xl border border-line bg-card"
-                  >
-                    <div className="flex h-32 items-center justify-center bg-band-blue/60 text-caption text-soft">
-                      {photoPlaceholder}
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display text-small font-medium">{title}</h3>
-                      <p className="mt-2 text-caption text-soft">{text}</p>
-                    </div>
+
+            <ol className="border-t border-line">
+              {projects.map(({ id, name, tag, description, stack, liveUrl }, i) => {
+                const row = (
+                  <div className="grid grid-cols-1 gap-y-3 px-6 py-9 lg:grid-cols-[240px_1fr_200px] lg:items-baseline lg:gap-x-8">
+                    <span className="text-body font-medium text-ink">{name}</span>
+                    <span>
+                      <span className="block text-bullet text-muted">{description}</span>
+                      <span className="mt-3 flex flex-wrap gap-2">
+                        {stack.map((item) => (
+                          <Tag key={item}>{item}</Tag>
+                        ))}
+                      </span>
+                    </span>
+                    <span className="lg:text-right">
+                      <Status live={tag === 'Live'}>{tag}</Status>
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AI builder work: Roam feature + horizontal project scroller */}
-        <section id="work" className="scroll-mt-20 bg-chip/70">
-          <div className="mx-auto max-w-6xl px-8 py-14">
-            <SectionHeading>AI builder work</SectionHeading>
-            <div className="mt-6 flex flex-col gap-6 rounded-2xl border border-line bg-card p-6 lg:flex-row">
-              <div className="flex min-h-40 items-center justify-center rounded-xl bg-chip text-caption text-soft lg:w-2/5">
-                Roam screenshot
-              </div>
-              <div className="py-2 lg:w-3/5">
-                <p className="text-caption font-semibold tracking-widest text-accent-deep uppercase">
-                  {roam.kicker}
-                </p>
-                <h3 className="mt-1 font-display text-2xl font-medium">{roam.name}</h3>
-                <p className="mt-2 text-secondary text-soft">{roam.tagline}</p>
-                <div className="mt-4 flex flex-wrap gap-4">
-                  <Link
-                    to="/work/roam"
-                    className="rounded-full bg-accent px-5 py-2 text-caption font-medium text-white transition-colors hover:bg-accent-deep"
-                  >
-                    Read the case study
-                  </Link>
-                  <a
-                    href={roam.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="self-center text-caption font-medium text-accent-deep underline decoration-line underline-offset-2 hover:decoration-accent"
-                  >
-                    Visit Roam →
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-8 text-caption font-medium text-soft">More builds — scroll →</p>
-            <div className="mt-3 -mx-8 flex snap-x gap-5 overflow-x-auto px-8 pb-4">
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          </div>
-        </section>
+                )
+                return (
+                  <li key={id} className={i > 0 ? 'border-t border-line' : ''}>
+                    {liveUrl ? (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`block ${HOVER_ROW}`}
+                      >
+                        {row}
+                      </a>
+                    ) : (
+                      row
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </Section>
+        </Frame>
       </main>
       <Footer />
     </>
